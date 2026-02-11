@@ -3,25 +3,132 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FAF8F5;
+  --foreground: #2D2D2D;
+  --navy: #1B2A3D;
+  --wbblue: #0071BC;
+  --gold: #C17F3E;
+  --success: #2D7D5F;
+  --danger: #C4493C;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar — thin, elegant */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1B2A3D;
+  border-radius: 5px;
+  opacity: 0.3;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C17F3E;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-playfair), "Playfair Display", "Georgia", serif;
+    color: #1B2A3D;
+  }
+
+  h1 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  h3, h4, h5, h6 {
+    font-weight: 600;
+  }
+
+  body {
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Editorial horizontal rules */
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #1B2A3D20, transparent);
+    margin: 2.5rem 0;
+  }
+
+  /* Selection color */
+  ::selection {
+    background: #C17F3E30;
+    color: #1B2A3D;
+  }
+}
+
+@layer components {
+  /* Editorial label style — replaces generic uppercase labels */
+  .label-editorial {
+    font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #C17F3E;
+  }
+
+  /* Thin decorative rule */
+  .rule-thin {
+    height: 1px;
+    background: #1B2A3D15;
+    width: 100%;
+  }
+
+  /* Gold accent rule */
+  .rule-accent {
+    height: 2px;
+    background: #C17F3E;
+    width: 48px;
+  }
+
+  /* Editorial pull-quote style */
+  .pull-quote {
+    font-family: var(--font-playfair), "Playfair Display", serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: #1B2A3D;
+    border-left: 2px solid #C17F3E;
+    padding-left: 1.25rem;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
   }
 }
